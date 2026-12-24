@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [cdd9974] - 2026-12-24 14:48:00 IST
+
+- **Progression**: `10fb2f4` --> `198f6f5` --> `cdd9974`
+- **Old Commit Hash**: `10fb2f4`
+- **New Commit Hash**: `cdd9974`
+- **Timestamp (IST)**: `2026-12-24 14:48:00 IST`
+- **Commit Message**: `fix(flutter): resolve Dart clamp/null-promotion errors and deprecated APIs`
+
+### Progression Summary
+Fixed Dart analysis errors in blueprint_screen.dart where clamp(int, int) returned num instead of double for Offset and where selectedSensor was not promoted inside button closures.
+Replaced deprecated Matrix4.scale and DropdownButtonFormField.value with Matrix4.diagonal3Values and initialValue.
+Explicitly typed clamp().toDouble() in water_tank.dart and valve_screen.dart while preserving all five LeakAlert features.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-24__14-08-58.log covers the GitHub push session; no new manual code typing occurred for this fix.
+The fixes were applied directly in Source-Code/lib/ to unblock the GitHub Actions flutter analyze step.
+
+---
+
 ## [10fb2f4] - 2026-12-24 14:17:00 IST
 
 - **Progression**: `0bc95d4` --> `10fb2f4`
