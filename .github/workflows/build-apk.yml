@@ -28,8 +28,9 @@ jobs:
       - name: Generate Android configuration
         working-directory: Source-Code
         run: |
-          flutter create . --project-name leak_alert --org com.leakalert --platforms=android
-          rm -f test/widget_test.dart
+          if [ ! -d "android" ]; then
+            flutter create . --project-name leak_alert --org com.leakalert --platforms=android
+          fi
 
       - name: Install dependencies
         working-directory: Source-Code
@@ -45,13 +46,15 @@ jobs:
 
       - name: Build release APK
         working-directory: Source-Code
-        run: |
-          flutter build apk --release
-          cp build/app/outputs/flutter-apk/app-release.apk LeakAlert.apk
+        run: flutter build apk --release
 
-      - name: Upload LeakAlert.apk artifact
+      - name: Verify APK exists
+        working-directory: Source-Code
+        run: test -f build/app/outputs/flutter-apk/app-release.apk
+
+      - name: Upload leakalert.apk artifact
         uses: actions/upload-artifact@v4
         with:
-          name: LeakAlert.apk
-          path: Source-Code/LeakAlert.apk
+          name: leakalert.apk
+          path: Source-Code/build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
