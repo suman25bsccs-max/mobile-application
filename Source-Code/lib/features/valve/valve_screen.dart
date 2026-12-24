@@ -439,7 +439,9 @@ class _WaterTankCard extends StatelessWidget {
               min: 0,
               max: tank.capacityLiters,
               divisions: 20,
-              value: tank.currentLiters.clamp(0, tank.capacityLiters),
+              value: tank.currentLiters
+                  .clamp(0.0, tank.capacityLiters)
+                  .toDouble(),
               onChanged: onLevelChanged,
             ),
           ],

@@ -23,11 +23,12 @@ class WaterTankState {
   final bool sensorConnected;
   final DateTime? lastUpdated;
 
-  double get percentage =>
-      capacityLiters <= 0 ? 0 : (currentLiters / capacityLiters * 100).clamp(0, 100);
+  double get percentage => capacityLiters <= 0
+      ? 0.0
+      : (currentLiters / capacityLiters * 100).clamp(0.0, 100.0).toDouble();
 
   double get estimatedHoursRemaining =>
-      (currentLiters / 18.0).clamp(0, 999); // ~18 L/hr avg household use
+      (currentLiters / 18.0).clamp(0.0, 999.0).toDouble(); // ~18 L/hr avg household use
 
   String get mqttTopic => 'leakalert/v1/home-01/tank/$id/level';
 

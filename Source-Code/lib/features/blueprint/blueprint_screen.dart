@@ -47,7 +47,7 @@ class _BlueprintScreenState extends State<BlueprintScreen> {
     final currentScale = matrix.getMaxScaleOnAxis();
     final nextScale = (currentScale * factor).clamp(0.75, 3.2);
     final ratio = nextScale / currentScale;
-    matrix.scale(ratio, ratio);
+    matrix.multiply(Matrix4.diagonal3Values(ratio, ratio, 1.0));
     _activeZoom.value = matrix;
   }
 
@@ -106,7 +106,7 @@ class _BlueprintScreenState extends State<BlueprintScreen> {
                     ),
                     const SizedBox(height: 16),
                     DropdownButtonFormField<FloorId>(
-                      value: chosenFloor,
+                      initialValue: chosenFloor,
                       decoration: const InputDecoration(
                         labelText: 'Target Floor',
                         border: OutlineInputBorder(),
@@ -364,9 +364,11 @@ class _BlueprintScreenState extends State<BlueprintScreen> {
                               ? (details) {
                                   final planPos = Offset(
                                     (details.localPosition.dx / scaleX)
-                                        .clamp(78, 922),
+                                        .clamp(78.0, 922.0)
+                                        .toDouble(),
                                     (details.localPosition.dy / scaleY)
-                                        .clamp(88, 612),
+                                        .clamp(88.0, 612.0)
+                                        .toDouble(),
                                   );
                                   final added = widget.controller
                                       .addBlueprintSensor(
@@ -407,10 +409,12 @@ class _BlueprintScreenState extends State<BlueprintScreen> {
                                       final next = Offset(
                                         (sensor.position.dx +
                                                 details.delta.dx / scaleX)
-                                            .clamp(78, 922),
+                                            .clamp(78.0, 922.0)
+                                            .toDouble(),
                                         (sensor.position.dy +
                                                 details.delta.dy / scaleY)
-                                            .clamp(88, 612),
+                                            .clamp(88.0, 612.0)
+                                            .toDouble(),
                                       );
                                       widget.controller.moveBlueprintSensor(
                                         floor,
@@ -447,74 +451,80 @@ class _BlueprintScreenState extends State<BlueprintScreen> {
               ],
             ),
 
-            if (selectedSensor != null) ...[
-              const SizedBox(height: 16),
-              SmartCard(
-                child: Wrap(
-                  alignment: WrapAlignment.spaceBetween,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  spacing: 12,
-                  runSpacing: 12,
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          selectedSensor.name,
-                          style: Theme.of(context).textTheme.titleMedium,
-                        ),
-                        Text(
-                          '${floor.fullLabel} • ${selectedSensor.room} • ${selectedSensor.type.label} • '
-                          'Pos (${selectedSensor.position.dx.round()}, ${selectedSensor.position.dy.round()})',
-                          style: Theme.of(context).textTheme.bodyMedium,
-                        ),
-                      ],
+            if (selectedSensor != null)
+              Builder(
+                builder: (context) {
+                  final activeSensor = selectedSensor!;
+                  return Padding(
+                    padding: const EdgeInsets.only(top: 16),
+                    child: SmartCard(
+                      child: Wrap(
+                        alignment: WrapAlignment.spaceBetween,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: 12,
+                        runSpacing: 12,
+                        children: [
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                activeSensor.name,
+                                style: Theme.of(context).textTheme.titleMedium,
+                              ),
+                              Text(
+                                '${floor.fullLabel} • ${activeSensor.room} • ${activeSensor.type.label} • '
+                                'Pos (${activeSensor.position.dx.round()}, ${activeSensor.position.dy.round()})',
+                                style: Theme.of(context).textTheme.bodyMedium,
+                              ),
+                            ],
+                          ),
+                          Wrap(
+                            spacing: 8,
+                            children: [
+                              FilledButton.tonalIcon(
+                                onPressed: () {
+                                  if (activeSensor.status ==
+                                      PlacedSensorStatus.leak) {
+                                    widget.controller.clearBlueprintLeak(
+                                      floor,
+                                      activeSensor.id,
+                                    );
+                                  } else {
+                                    widget.controller.triggerBlueprintLeak(
+                                      floor,
+                                      activeSensor.id,
+                                    );
+                                  }
+                                },
+                                icon: Icon(
+                                  activeSensor.status == PlacedSensorStatus.leak
+                                      ? Icons.check_circle_outline
+                                      : Icons.warning_amber_rounded,
+                                  size: 18,
+                                ),
+                                label: Text(
+                                  activeSensor.status == PlacedSensorStatus.leak
+                                      ? 'Clear Leak'
+                                      : 'Test Leak',
+                                ),
+                              ),
+                              OutlinedButton.icon(
+                                style: OutlinedButton.styleFrom(
+                                  foregroundColor: LeakAlertColors.criticalCoral,
+                                ),
+                                onPressed: () =>
+                                    _confirmDeleteSensor(activeSensor),
+                                icon: const Icon(Icons.delete_outline, size: 18),
+                                label: const Text('Remove'),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
-                    Wrap(
-                      spacing: 8,
-                      children: [
-                        FilledButton.tonalIcon(
-                          onPressed: () {
-                            if (selectedSensor!.status ==
-                                PlacedSensorStatus.leak) {
-                              widget.controller.clearBlueprintLeak(
-                                floor,
-                                selectedSensor.id,
-                              );
-                            } else {
-                              widget.controller.triggerBlueprintLeak(
-                                floor,
-                                selectedSensor.id,
-                              );
-                            }
-                          },
-                          icon: Icon(
-                            selectedSensor.status == PlacedSensorStatus.leak
-                                ? Icons.check_circle_outline
-                                : Icons.warning_amber_rounded,
-                            size: 18,
-                          ),
-                          label: Text(
-                            selectedSensor.status == PlacedSensorStatus.leak
-                                ? 'Clear Leak'
-                                : 'Test Leak',
-                          ),
-                        ),
-                        OutlinedButton.icon(
-                          style: OutlinedButton.styleFrom(
-                            foregroundColor: LeakAlertColors.criticalCoral,
-                          ),
-                          onPressed: () =>
-                              _confirmDeleteSensor(selectedSensor!),
-                          icon: const Icon(Icons.delete_outline, size: 18),
-                          label: const Text('Remove'),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
+                  );
+                },
               ),
-            ],
           ],
         ),
       ),
