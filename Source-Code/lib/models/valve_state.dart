@@ -51,6 +51,8 @@ class ValveState {
   }
 
   ValveState copyWith({
+    String? name,
+    String? floorLabel,
     ValvePosition? position,
     bool? autoShutoffEnabled,
     double? shutoffThresholdLpm,
@@ -66,8 +68,8 @@ class ValveState {
   }) {
     return ValveState(
       id: id,
-      name: name,
-      floorLabel: floorLabel,
+      name: name ?? this.name,
+      floorLabel: floorLabel ?? this.floorLabel,
       position: position ?? this.position,
       autoShutoffEnabled: autoShutoffEnabled ?? this.autoShutoffEnabled,
       shutoffThresholdLpm: shutoffThresholdLpm ?? this.shutoffThresholdLpm,

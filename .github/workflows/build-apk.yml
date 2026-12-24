@@ -27,7 +27,9 @@ jobs:
 
       - name: Generate Android configuration
         working-directory: Source-Code
-        run: flutter create . --project-name leak_alert --org com.leakalert --platforms=android
+        run: |
+          flutter create . --project-name leak_alert --org com.leakalert --platforms=android
+          rm -f test/widget_test.dart
 
       - name: Install dependencies
         working-directory: Source-Code
