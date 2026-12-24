@@ -4,6 +4,23 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5bffd60] - 2026-12-24 15:15:00 IST
+
+- **Progression**: `1566e9b` --> `f2f2f54` --> `5bffd60`
+- **Old Commit Hash**: `1566e9b`
+- **New Commit Hash**: `5bffd60`
+- **Timestamp (IST)**: `2026-12-24 15:15:00 IST`
+- **Commit Message**: `fix(blueprint): use floor.subtitle instead of blueprint.subtitle and add const`
+
+### Progression Summary
+Fixed the undefined_getter error in blueprint_screen.dart by replacing blueprint.subtitle with floor.subtitle (defined on FloorIdX).
+Added const to Wrap in blueprint_screen.dart and _InfoRow in settings_screen.dart to satisfy prefer_const_constructors lints.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-24__14-08-58.log covers this GitHub CI debugging session; this fix directly resolves the final error from the uploaded GitHub Actions log screenshot.
+
+---
+
 ## [1566e9b] - 2026-12-24 15:03:00 IST
 
 - **Progression**: `cdd9974` --> `beac17e` --> `1566e9b`
