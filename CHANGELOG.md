@@ -4,6 +4,23 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [1566e9b] - 2026-12-24 15:03:00 IST
+
+- **Progression**: `cdd9974` --> `beac17e` --> `1566e9b`
+- **Old Commit Hash**: `cdd9974`
+- **New Commit Hash**: `1566e9b`
+- **Timestamp (IST)**: `2026-12-24 15:03:00 IST`
+- **Commit Message**: `fix(ci): add name/floorLabel to ValveState.copyWith and remove generated widget_test.dart`
+
+### Progression Summary
+Added missing name and floorLabel optional parameters to ValveState.copyWith() in valve_state.dart to fix undefined_named_parameter errors in leak_alert_controller.dart.
+Updated .github/workflows/build-apk.yml to remove the auto-generated test/widget_test.dart created by flutter create so only test/leak_alert_test.dart is analyzed and tested.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-24__14-08-58.log covers the GitHub workflow session; this fix was prompted by the GitHub Actions error screenshot.
+
+---
+
 ## [cdd9974] - 2026-12-24 14:48:00 IST
 
 - **Progression**: `10fb2f4` --> `198f6f5` --> `cdd9974`
