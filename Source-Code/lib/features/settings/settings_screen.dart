@@ -169,7 +169,7 @@ class SettingsScreen extends StatelessWidget {
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                   const SizedBox(height: 12),
-                  _InfoRow(
+                  const _InfoRow(
                     label: 'Application',
                     value: '${AppConstants.appName} v${AppConstants.appVersion}',
                   ),

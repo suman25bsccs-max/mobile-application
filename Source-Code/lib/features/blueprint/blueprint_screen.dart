@@ -225,7 +225,7 @@ class _BlueprintScreenState extends State<BlueprintScreen> {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        blueprint.subtitle,
+                        floor.subtitle,
                         style: Theme.of(context).textTheme.bodyMedium,
                       ),
                     ],
@@ -439,10 +439,10 @@ class _BlueprintScreenState extends State<BlueprintScreen> {
             ),
             const SizedBox(height: 14),
 
-            Wrap(
+            const Wrap(
               spacing: 14,
               runSpacing: 8,
-              children: const [
+              children: [
                 _LegendItem(color: Color(0xFF0A3D91), label: 'Main Riser'),
                 _LegendItem(color: Color(0xFF0D6EFD), label: 'Cold Supply'),
                 _LegendItem(color: Color(0xFFEF4444), label: 'Hot Supply'),
